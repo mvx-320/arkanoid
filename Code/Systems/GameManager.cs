@@ -2,6 +2,7 @@ using GA.GameProgramming.State;
 using Godot;
 using System;
 using System.Collections.Generic;
+using GodotDict = Godot.Collections.Dictionary<string, Godot.Variant>;
 
 namespace GA.GameProgramming
 {
@@ -113,6 +114,8 @@ namespace GA.GameProgramming
 
 		public static Vector2I MinWindowSize { get; private set; }
 
+		public SaveSystem SaveSystem { get; private set; } = new SaveSystem();
+
 		public override void _Ready()
 		{
 			// HACK: Initialize the first state
@@ -148,6 +151,66 @@ namespace GA.GameProgramming
 
 			// To start the game InGame
 			//ChangeState(GameStateType.InGame, force: true);
+		}
+
+        public override void _Input(InputEvent @event)
+		{
+			if (@event.IsActionPressed(Config.QuickSaveAction))
+			{
+				QuickSave();
+			}
+			else if (@event.IsActionPressed(Config.QuickLoadAction))
+			{
+				QuickLoad();
+			}
+		}
+
+		private void QuickLoad()
+		{
+			GD.Print("QuickLoad called.");
+
+			GameStateType? active = ActiveState?.StateType;
+			if (active != GameStateType.InGame && active != GameStateType.MainMenu)
+			{
+				GD.PushError($"QuickLoad can only be called from InGame or MainMenu state. Current state: {active}");
+				return;
+			}
+			var loadData = SaveSystem.QuickLoad();
+			if (loadData == null)
+			{
+				GD.PushError("No save file found.");
+				return;
+			}
+
+			if (loadData.TryGetValue("CurrentLevelId", out Variant id))
+			{
+				CurrentLevelId = id.AsInt32();
+			}
+
+			Score = (int)loadData["Score"];
+			Lives = (int)loadData["Lives"];
+
+			ChangeState(GameStateType.InGame, force: true);
+		}
+
+		private void QuickSave()
+		{
+			if (!IsInstanceValid(Level.Current))
+			{
+				GD.PushError("No current level to save.");
+				return;
+			}
+
+			var data = new GodotDict
+			{
+				{ "Score", Score },
+				{ "Lives", Lives },
+			};
+
+			Level.Current.Save(ref data);
+
+			bool saved = SaveSystem.QuickSave(data);
+			GD.Print(saved ? "Game saved successfully." : "Failed to save the game.");
 		}
 
 		private void OnMusicFinished()

@@ -2,10 +2,12 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using GA.Common;
+using GodotDict = Godot.Collections.Dictionary<string, Godot.Variant>;
+
 
 namespace GA.GameProgramming
 {
-	public partial class Level : Node2D
+	public partial class Level : Node2D, ISaveable
 	{
 		#region Statics
 		public static Level Current
@@ -24,6 +26,7 @@ namespace GA.GameProgramming
 		[Export] private int _levelId = 1; // TODO: Move this to GameManager!
 
 		private int _blockCount = 0;
+		private Dictionary<string, Block> _blocks = new Dictionary<string, Block>();
 
 		public Paddle Paddle { get { return _paddle; } }
 		public Ball Ball { get { return _ball; } }
@@ -42,6 +45,8 @@ namespace GA.GameProgramming
 			get;
 			private set;
 		}
+
+		[Export] public string ID { get; set; } = new System.Guid().ToString();
 
         public override void _EnterTree()
         {
@@ -99,6 +104,12 @@ namespace GA.GameProgramming
 			// PackedScene scene = GD.Load<PackedScene>("res://Scenes/Levels/LevelContent.tscn");
 			// Node content = scene.Instantiate();
 			// AddChild(content);
+			GodotDict loadData = GameManager.Instance.SaveSystem.LatestLoadData;
+			if (loadData != null)
+			{
+				Load(loadData);
+				GameManager.Instance.SaveSystem.LoadingDone();
+			}
 		}
 
         public override void _Input(InputEvent @event)
@@ -140,6 +151,73 @@ namespace GA.GameProgramming
 				block.BlockDestroyed += OnBlockDestroyed;
 			}
 			GD.Print($"Loaded blocks for level {levelId}, block count: {_blockCount}");
+		}
+
+		public bool Save(ref GodotDict saveData)
+		{
+			saveData["LevelId"] = GameManager.Instance.CurrentLevelId;
+
+			var objects = new GodotDict();
+
+			foreach (ISaveable saveable in GetSaveables()) 
+			{
+				var data = new GodotDict();
+				if (saveable.Save(ref data))
+				{
+					objects[saveable.ID] = Variant.From(data);
+				}
+			}
+
+			saveData["Objects"] = Variant.From(objects);
+			return true;
+		}
+
+		public bool Load(GodotDict saveData)
+		{
+			//if (saveData["LevelId"].AsInt32() != GameManager.Instance.CurrentLevelId)
+			if (saveData.TryGetValue("LevelId", out Variant levelId)
+				&& levelId.AsInt32() != GameManager.Instance.CurrentLevelId)
+			{
+				GD.PushError("Save belongs to a different level, aborting load.");
+				return false;
+			}
+
+			var objects = saveData["Objects"].AsGodotDictionary<string, Variant>();
+			_blockCount = 0;
+
+			foreach (ISaveable saveable in GetSaveables())
+			{
+				GD.Print($"{saveable.ID} in save: {objects.ContainsKey(saveable.ID)}");
+
+				if (objects.TryGetValue(saveable.ID, out Variant data))
+				{
+					saveable.Load(data.AsGodotDictionary<string, Variant>());
+
+					if (saveable is Block) { _blockCount++; }
+				}
+				else if (saveable is Block block)
+				{
+					// Not in the save file, so this block was already destroyed
+					block.QueueFree();
+				}
+			}
+			return true;
+		}
+
+		private List<ISaveable> GetSaveables()
+		{
+			var list = new List<ISaveable>();
+			Collect(this, list);
+			return list;
+		}
+
+		private static void Collect(Node node, List<ISaveable> list)
+		{
+			foreach (Node child in node.GetChildren())
+			{
+				if (child is ISaveable saveable) { list.Add(saveable); }
+				Collect(child, list);
+			}
 		}
 
 		private void OnBlockDestroyed(Block block)

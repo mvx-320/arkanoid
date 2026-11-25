@@ -12,5 +12,7 @@ namespace GA.GameProgramming
 		public const string PauseActionName = "Pause";
 		public const int MinResolutionWidth = 640;
 		public const int MinResolutionHeight = 360;
+		public const string QuickSaveAction = "QuickSave";
+		public const string QuickLoadAction = "QuickLoad";
 	}
 }
