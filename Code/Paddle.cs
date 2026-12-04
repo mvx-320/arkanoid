@@ -1,4 +1,6 @@
 using Godot;
+using Godot.Collections;
+using GA.GameProgramming.Common;
 using System;
 
 namespace GA.GameProgramming
@@ -10,6 +12,10 @@ namespace GA.GameProgramming
 		[Export] private Sprite2D _spritePaddle;
 		[Export] private Sprite2D _spriteWallLeft;
 		[Export] private Sprite2D _spriteWallRight;
+		[Export] private CollisionShape2D _collisionShape = null;
+
+		private float _widthMultiplier = 1.0f;
+		private float _initialWidthScale = 1.0f;
 
 		private enum ControlMode
 		{
@@ -26,6 +32,15 @@ namespace GA.GameProgramming
 			{
 				Vector2 size = _spritePaddle.GetRect().Size;
 				return size * _spritePaddle.Scale;
+			}
+		}
+		public float WidthMultiplier
+		{
+			get => _widthMultiplier;
+			set
+			{
+				_widthMultiplier = value;
+				UpdateWidth();
 			}
 		}
 		public Vector2 WallLeftSize
@@ -57,6 +72,32 @@ namespace GA.GameProgramming
 				return Level.Current.Ball;
 			}
 		}
+
+		public override void _Ready()
+		{
+			base._Ready();
+
+			// Try to find a reference to the CollisionShape2D if the
+			// _collisionShape field was nto populated in the Godot.
+			if (_collisionShape == null)
+			{
+				_collisionShape = this.GetNode<CollisionShape2D>();
+			}
+
+			if (_spritePaddle == null)
+			{
+				_spritePaddle = this.GetNode<Sprite2D>(); 
+			}
+
+			if (_spritePaddle != null)
+			{
+				_initialWidthScale = _spritePaddle.Scale.X;
+			}
+			else
+			{
+				GD.PrintErr("Paddle: Sprite2D node not found.");
+			}
+		}	
 
 		// Called every frame. 'delta' is the elapsed time since the previous frame.
 		public override void _Process(double delta)
@@ -113,6 +154,26 @@ namespace GA.GameProgramming
 			float minX = 0 + PaddleSize.X / 2 + WallLeftSize.X;
 			float maxX = GetViewportRect().Size.X - PaddleSize.X / 2 - WallRightSize.X;
 			return Mathf.Clamp(positionX, minX, maxX);
+		}
+
+		public void Expand(float multiplier)
+		{
+			WidthMultiplier *= multiplier;
+		}
+
+		public void Shrink(float multiplier)
+		{
+			WidthMultiplier /= multiplier;
+		}
+
+		private void UpdateWidth()
+		{
+			GD.Print($"Updating paddle width with multiplier: {_widthMultiplier}");
+			// TODO: Ensure the paddle fits the level!
+			float xScale = _initialWidthScale * _widthMultiplier;
+			_spritePaddle.Scale = new Vector2(xScale, _spritePaddle.Scale.Y);
+
+			_collisionShape.Scale = new Vector2(_collisionShape.Scale.X, xScale);
 		}
 	}
 }

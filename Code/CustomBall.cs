@@ -1,7 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using GA.Common;
+using GA.GameProgramming.Common;
 
 namespace GA.GameProgramming
 {

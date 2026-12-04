@@ -5,11 +5,17 @@ using GodotDict = Godot.Collections.Dictionary<string, Godot.Variant>;
 
 namespace GA.GameProgramming
 {
+	[Tool]
 	public partial class Block : StaticBody2D, ISaveable
 	{
 		[Signal] public delegate void BlockDestroyedEventHandler(Block block);
 		[Export] private int _score = 10;
+		[Export] private float _powerUpChance = 0.3f; // Range [0, 1]
+		[Export] private PowerUpType _guarantieedPowerUp = PowerUpType.None;
 		public string ID { get; set; }
+
+		public float PowerUpChance => _powerUpChance;
+		public PowerUpType GuaranteedPowerUp => _guarantieedPowerUp;
 
         public override void _Ready()
         {

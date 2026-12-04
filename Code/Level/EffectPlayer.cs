@@ -1,6 +1,6 @@
 using System;
 using Godot;
-using GA.Common;
+using GA.GameProgramming.Common;
 
 namespace GA.GameProgramming
 {

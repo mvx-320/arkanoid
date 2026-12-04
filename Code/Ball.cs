@@ -31,6 +31,8 @@ namespace GA.GameProgramming
             get { return _ballState == BallState.Flying; }
         }
 
+        public bool IsThroughBallActive { get; set; } = false;
+
         public Vector2 Direction
         {
             get 
@@ -116,6 +118,7 @@ namespace GA.GameProgramming
             var collisionInfo = MoveAndCollide(Velocity * deltaTime);
             if (collisionInfo != null)
             {
+                bool doCollide = false;
                 GodotObject collider = collisionInfo.GetCollider();
                 // GD.Print($"Ball collided: {collider} , collision normal: {collisionInfo.GetNormal()}");
 
@@ -125,16 +128,23 @@ namespace GA.GameProgramming
                 {
                     effect = EffectType.Bounce;
 
+                    doCollide = true;
                     if (collider is Block block)
                     {
                         effect = EffectType.Hit;
                         block.Hit();
+
+                        if (IsThroughBallActive)
+                        {
+                            doCollide = false;
+                        }
                     }
                     else if (collider is DeathZone deathZone)
                     {
                         effect = EffectType.Death;
                         deathZone.Hit();
                         Reset();
+                        doCollide = false;
                     }
                 }
 
@@ -143,8 +153,12 @@ namespace GA.GameProgramming
                     Level.Current.EffectPlayer.PlayEffect(effect, GlobalPosition);
                 }
 
-                _direction = _direction.Bounce(collisionInfo.GetNormal());
-                Velocity = _direction * _speed;
+                if (doCollide)
+                {
+                    // Bounce the ball off the surface it collided with.
+                    _direction = _direction.Bounce(collisionInfo.GetNormal());
+                    Velocity = _direction * _speed;
+                }
             }   
         }
 	}

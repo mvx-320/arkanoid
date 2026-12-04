@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ThroughBallPowerUpEffect" format=3 uid="uid://byosp2gbukxo2"]
+
+[ext_resource type="Script" uid="uid://caswu0hev1qif" path="res://Code/Level/PowerUps/ThroughBallPowerUpEffect.cs" id="1_qlh07"]
+
+[resource]
+script = ExtResource("1_qlh07")
+Duration = 5.0

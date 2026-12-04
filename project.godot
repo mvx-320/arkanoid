@@ -94,6 +94,7 @@ QuickLoad={
 2d_physics/layer_2="Paddle"
 2d_physics/layer_3="Wall"
 2d_physics/layer_4="Block"
+2d_physics/layer_5="PowerUp"
 
 [physics]
 

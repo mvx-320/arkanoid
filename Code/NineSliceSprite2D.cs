@@ -4,7 +4,7 @@
 // Original shader is licensed under CC0 license: https://creativecommons.org/publicdomain/zero/1.0/
 using Godot;
 
-namespace GA.GArkanoid
+namespace GA.GameProgramming
 {
 	[Tool]
 	/// <summary>

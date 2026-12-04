@@ -1,7 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using GA.Common;
+using GA.GameProgramming.Common;
 using GodotDict = Godot.Collections.Dictionary<string, Godot.Variant>;
 
 
@@ -45,6 +45,8 @@ namespace GA.GameProgramming
 			get;
 			private set;
 		}
+
+		public PowerUpManager PowerUpManager { get; private set; }
 
 		[Export] public string ID { get; set; } = new System.Guid().ToString();
 
@@ -91,6 +93,8 @@ namespace GA.GameProgramming
 			{
 				GD.PushError("No EffectPlayer found from the scene.");
 			}
+			
+			PowerUpManager = this.GetNode<PowerUpManager>();
 			
 			InstantiateLevel();
 			/*
@@ -223,11 +227,42 @@ namespace GA.GameProgramming
 		private void OnBlockDestroyed(Block block)
 		{
 			_blockCount--;
+			SpawnPowerUpFromBlock(block);
+
 			if (_blockCount > 0) return;
 
 			bool isLastLevel = !_levelBlockMapping.HasLevel(GameManager.Instance.CurrentLevelId + 1);
 			GD.Print($"Level {GameManager.Instance.CurrentLevelId}, is {(isLastLevel ? "" : "not")} the last level.");
 			GameManager.Instance.CompleteLevel(isLastLevel);
+		}
+
+		/// <summary>
+		/// Spawns a power-up based on the block's specific settings.
+		/// This allows level designers to control power-up spawning per block.
+		/// </summary>
+		/// <param name="block">The block that was destroyed</param>
+		private void SpawnPowerUpFromBlock(Block block)
+		{
+			PowerUpType powerUpToSpawn = PowerUpType.None;
+
+			// Check if block has a guaranteed power-up
+			if (block.GuaranteedPowerUp != PowerUpType.None)
+			{
+				powerUpToSpawn = block.GuaranteedPowerUp;
+			}
+			// Check if block has a chance-based power-up
+			else if (block.PowerUpChance > 0 && GD.Randf() <= block.PowerUpChance)
+			{
+				int powerUpCount = Enum.GetNames<PowerUpType>().Length;
+				int randomIndex = GD.RandRange(1, powerUpCount - 1);
+				powerUpToSpawn = (PowerUpType)randomIndex;
+			}
+
+			// Spawn the power-up if one was selected
+			if (powerUpToSpawn != PowerUpType.None)
+			{
+				PowerUpManager.SpawnPowerUp(block.GlobalPosition, powerUpToSpawn);
+			}
 		}
 		
 		private void OnGameOver()

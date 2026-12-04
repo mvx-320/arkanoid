@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ExpandPaddlePowerUpEffect" format=3 uid="uid://ddhcrgtdvw25j"]
+
+[ext_resource type="Script" uid="uid://bljtsbfbnhgvi" path="res://Code/Level/PowerUps/ExpandPaddlePowerUpEffect.cs" id="1_caxv0"]
+
+[resource]
+script = ExtResource("1_caxv0")
+Duration = 5.0

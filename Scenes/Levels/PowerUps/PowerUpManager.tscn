@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://csnvfrxasmklb"]
+
+[ext_resource type="Script" uid="uid://dkskao0t7jpxc" path="res://Code/Level/PowerUps/PowerUpManager.cs" id="1_n0hnv"]
+[ext_resource type="PackedScene" uid="uid://5cqw3rjrh2mg" path="res://Scenes/Levels/PowerUps/ExtraLife.tscn" id="2_bs8ps"]
+[ext_resource type="Script" uid="uid://mmgok7hrhbpp" path="res://Code/Level/PowerUps/PowerUpSceneMapping.cs" id="3_1yglu"]
+[ext_resource type="PackedScene" uid="uid://dnylwqyxij1d1" path="res://Scenes/Levels/PowerUps/ExpandPaddle.tscn" id="4_wk4am"]
+[ext_resource type="PackedScene" uid="uid://u1510g53pmly" path="res://Scenes/Levels/PowerUps/ThroughBall.tscn" id="5_aq740"]
+[ext_resource type="Resource" uid="uid://ddhcrgtdvw25j" path="res://Data/PowerUpEffects/ExpandPaddle.tres" id="6_iav8j"]
+[ext_resource type="Resource" uid="uid://coiecp75mrixk" path="res://Data/PowerUpEffects/ExtraLife.tres" id="7_vqf2j"]
+[ext_resource type="Resource" uid="uid://byosp2gbukxo2" path="res://Data/PowerUpEffects/ThroughBall.tres" id="8_uls75"]
+
+[sub_resource type="Resource" id="Resource_4g681"]
+script = ExtResource("3_1yglu")
+PowerUpType = 1
+PowerUpScene = ExtResource("2_bs8ps")
+metadata/_custom_type_script = "uid://mmgok7hrhbpp"
+
+[sub_resource type="Resource" id="Resource_qlh07"]
+script = ExtResource("3_1yglu")
+PowerUpType = 2
+PowerUpScene = ExtResource("4_wk4am")
+metadata/_custom_type_script = "uid://mmgok7hrhbpp"
+
+[sub_resource type="Resource" id="Resource_oo88u"]
+script = ExtResource("3_1yglu")
+PowerUpType = 3
+PowerUpScene = ExtResource("5_aq740")
+metadata/_custom_type_script = "uid://mmgok7hrhbpp"
+
+[node name="PowerUpManager" type="Node2D" unique_id=61554504]
+script = ExtResource("1_n0hnv")
+_powerUpSceneMapping = Array[Object]([SubResource("Resource_4g681"), SubResource("Resource_qlh07"), SubResource("Resource_oo88u")])
+_powerUpEffects = Array[Resource]([ExtResource("6_iav8j"), ExtResource("7_vqf2j"), ExtResource("8_uls75")])

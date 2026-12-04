@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Godot;
 
-namespace GA.Common 
+namespace GA.GameProgramming.Common 
 {
     public static class NodeExtensions
     {

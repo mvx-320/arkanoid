@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bwmhbi60ufh2q" path="res://Code/UI/LevelUi.cs" id="9_d3u4r"]
 [ext_resource type="Script" uid="uid://bfgv3qpa8ptvm" path="res://Code/Level/EffectPlayer.cs" id="10_vkf7a"]
 [ext_resource type="Resource" uid="uid://begtvo673b30p" path="res://Data/EffectMap.tres" id="11_vkf7a"]
+[ext_resource type="PackedScene" uid="uid://csnvfrxasmklb" path="res://Scenes/Levels/PowerUps/PowerUpManager.tscn" id="12_rbpxy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e6s6k"]
 size = Vector2(32, 296)
@@ -27,7 +28,6 @@ _levelBlockMapping = ExtResource("2_d3u4r")
 
 [node name="Paddle" parent="." unique_id=787059618 node_paths=PackedStringArray("_spriteWallLeft", "_spriteWallRight") instance=ExtResource("3_y1810")]
 position = Vector2(302, 296)
-collision_layer = 2
 collision_mask = 0
 _paddleSpeed = 150.0
 _spriteWallLeft = NodePath("../Bounds/BottomLeft")
@@ -134,3 +134,5 @@ text = "Score: YYYYYYY"
 [node name="EffectPlayer" type="Node2D" parent="." unique_id=1900294029]
 script = ExtResource("10_vkf7a")
 _effectMap = ExtResource("11_vkf7a")
+
+[node name="PowerUpManager" parent="." unique_id=61554504 instance=ExtResource("12_rbpxy")]
