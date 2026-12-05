@@ -32,7 +32,16 @@ namespace GA.GameProgramming
         }
 
         public bool IsThroughBallActive { get; set; } = false;
-        public bool IsSteerable { get; set; } = false;
+        private bool _isSteerable;
+        public bool IsSteerable 
+        { 
+            get => _isSteerable;
+            set
+            {
+                _isSteerable = value;
+                Modulate = value ? new Color(.3f, .6f, .9f) : Colors.White;
+            }
+        }
         [Export] private float _turnRate = 2.5f; // radians per second
 
         public Vector2 Direction
