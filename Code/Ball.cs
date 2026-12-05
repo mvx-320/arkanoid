@@ -32,6 +32,8 @@ namespace GA.GameProgramming
         }
 
         public bool IsThroughBallActive { get; set; } = false;
+        public bool IsSteerable { get; set; } = false;
+        [Export] private float _turnRate = 2.5f; // radians per second
 
         public Vector2 Direction
         {
@@ -111,6 +113,13 @@ namespace GA.GameProgramming
             {
                 // Ball not launched yet
                 return;
+            }
+
+            if (IsSteerable)
+            {
+                float input = Input.GetAxis("MoveLeft", "MoveRight");
+                _direction = _direction.Rotated(input * _turnRate * (float)delta).Normalized();
+                Velocity = _direction * _speed;
             }
 
             float deltaTime = (float)delta;

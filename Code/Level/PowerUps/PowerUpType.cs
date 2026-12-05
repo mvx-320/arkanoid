@@ -9,5 +9,6 @@ namespace GA.GameProgramming
 		ExtraLife,
 		ExpandPaddle,
 		ThroughBall,
+		SteerBall,
 	}
 }

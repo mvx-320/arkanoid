@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SteerBallPowerUpEffect" format=3 uid="uid://d0mensrfxgwsi"]
+
+[ext_resource type="Script" uid="uid://u3y0xn7r2pua" path="res://Code/Level/PowerUps/SteerBallPowerUpEffect.cs" id="1_dyk7m"]
+
+[resource]
+script = ExtResource("1_dyk7m")
+Duration = 5.0
