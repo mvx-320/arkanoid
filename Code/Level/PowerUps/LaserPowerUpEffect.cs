@@ -11,14 +11,14 @@ namespace GA.GameProgramming
         {
             base.Activate();
 
-            Level.Current.Paddle.FireLaser();
+            Level.Current.Paddle.SetLaserActive(true);
         }
 
         public override void Deactivate()
         {
             base.Deactivate();
 
-            // Level.Current.Paddle.Shrink(_multiplier);
+            Level.Current.Paddle.SetLaserActive(false);
         }
     }
 }

@@ -6,7 +6,6 @@ namespace GA.GameProgramming
 	[GlobalClass]
 	public partial class Laser : Area2D
 	{
-		[Export] private float _duration = 0.1f;
 
         public override void _Ready()
         {
@@ -14,17 +13,7 @@ namespace GA.GameProgramming
             SetActive(false);
         }
 
-        public async void Fire()
-        {
-            SetActive(true);
-            await ToSignal(GetTree().CreateTimer(_duration), SceneTreeTimer.SignalName.Timeout);
-            if (IsInstanceValid(this))
-            {
-                SetActive(false);
-            }
-        }
-
-        private void SetActive(bool active)
+        public void SetActive(bool active)
         {
             Visible = active;
             SetDeferred(Area2D.PropertyName.Monitoring, active);
@@ -32,6 +21,8 @@ namespace GA.GameProgramming
 
         private void OnBodyEntered(Node2D body)
         {
+			// GD.Print($"Laser touched: {body.Name} ({body.GetType().Name})");
+
             if (body is Block block)
             {
                 block.Hit();
