@@ -1,0 +1,6 @@
+[gd_resource type="Resource" format=3 uid="uid://ctcc2qki8ix2u"]
+
+[ext_resource type="Script" uid="uid://dey6d0ddjbi03" path="res://Code/Level/PowerUps/LaserPowerupEffect.cs" id="1_06yao"]
+
+[resource]
+script = ExtResource("1_06yao")

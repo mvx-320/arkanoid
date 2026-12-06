@@ -13,6 +13,8 @@ namespace GA.GameProgramming
 		[Export] private Sprite2D _spriteWallLeft;
 		[Export] private Sprite2D _spriteWallRight;
 		[Export] private CollisionShape2D _collisionShape = null;
+		[Export] private Laser _laser = null;
+		public void FireLaser() => _laser.Fire();
 
 		private float _widthMultiplier = 1.0f;
 		private float _initialWidthScale = 1.0f;
