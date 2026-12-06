@@ -7,9 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://u1510g53pmly" path="res://Scenes/Levels/PowerUps/ThroughBall.tscn" id="5_aq740"]
 [ext_resource type="PackedScene" uid="uid://fco5ktg4vsos" path="res://Scenes/Levels/PowerUps/SteerBall.tscn" id="6_1yglu"]
 [ext_resource type="Resource" uid="uid://ddhcrgtdvw25j" path="res://Data/PowerUpEffects/ExpandPaddle.tres" id="6_iav8j"]
+[ext_resource type="PackedScene" uid="uid://btp4j4of0lqmk" path="res://Scenes/Levels/PowerUps/SpeedBall.tscn" id="7_iav8j"]
 [ext_resource type="Resource" uid="uid://coiecp75mrixk" path="res://Data/PowerUpEffects/ExtraLife.tres" id="7_vqf2j"]
 [ext_resource type="Resource" uid="uid://byosp2gbukxo2" path="res://Data/PowerUpEffects/ThroughBall.tres" id="8_uls75"]
 [ext_resource type="Resource" uid="uid://d0mensrfxgwsi" path="res://Data/PowerUpEffects/SteerBall.tres" id="10_wk4am"]
+[ext_resource type="Resource" uid="uid://d4djtyqot5fap" path="res://Data/PowerUpEffects/SpeedBall.tres" id="12_vqf2j"]
 
 [sub_resource type="Resource" id="Resource_4g681"]
 script = ExtResource("3_1yglu")
@@ -35,7 +37,13 @@ PowerUpType = 4
 PowerUpScene = ExtResource("6_1yglu")
 metadata/_custom_type_script = "uid://mmgok7hrhbpp"
 
+[sub_resource type="Resource" id="Resource_i67tu"]
+script = ExtResource("3_1yglu")
+PowerUpType = 5
+PowerUpScene = ExtResource("7_iav8j")
+metadata/_custom_type_script = "uid://mmgok7hrhbpp"
+
 [node name="PowerUpManager" type="Node2D" unique_id=61554504]
 script = ExtResource("1_n0hnv")
-_powerUpSceneMapping = Array[Object]([SubResource("Resource_4g681"), SubResource("Resource_qlh07"), SubResource("Resource_oo88u"), SubResource("Resource_n37nh")])
-_powerUpEffects = Array[Resource]([ExtResource("6_iav8j"), ExtResource("7_vqf2j"), ExtResource("8_uls75"), ExtResource("10_wk4am")])
+_powerUpSceneMapping = Array[Object]([SubResource("Resource_4g681"), SubResource("Resource_qlh07"), SubResource("Resource_oo88u"), SubResource("Resource_n37nh"), SubResource("Resource_i67tu")])
+_powerUpEffects = Array[Resource]([ExtResource("6_iav8j"), ExtResource("7_vqf2j"), ExtResource("8_uls75"), ExtResource("10_wk4am"), ExtResource("12_vqf2j")])

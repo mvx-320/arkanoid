@@ -26,6 +26,18 @@ namespace GA.GameProgramming
             get { return _speed; }
         }
 
+        private float _speedMultiplier = 1.0f;
+        public float SpeedMultiplier 
+        { 
+            get => _speedMultiplier; 
+            set
+            {
+                _speedMultiplier = value;
+                // Modulate = value > 1.0f ? new Color(.9f, .3f, .3f) : Colors.White;
+                UpdateColor();
+            } 
+        }
+
         public bool IsFlying
         {
             get { return _ballState == BallState.Flying; }
@@ -39,7 +51,8 @@ namespace GA.GameProgramming
             set
             {
                 _isSteerable = value;
-                Modulate = value ? new Color(.3f, .6f, .9f) : Colors.White;
+                // Modulate = value ? new Color(.3f, .6f, .9f) : Colors.White;
+                UpdateColor();
             }
         }
         [Export] private float _turnRate = 2.5f; // radians per second
@@ -124,14 +137,15 @@ namespace GA.GameProgramming
                 return;
             }
 
+            float deltaTime = (float)delta;
+
             if (IsSteerable)
             {
                 float input = Input.GetAxis("MoveLeft", "MoveRight");
-                _direction = _direction.Rotated(input * _turnRate * (float)delta).Normalized();
-                Velocity = _direction * _speed;
+                _direction = _direction.Rotated(input * _turnRate * deltaTime).Normalized();
             }
 
-            float deltaTime = (float)delta;
+            Velocity = _direction * _speed * SpeedMultiplier;
 
             var collisionInfo = MoveAndCollide(Velocity * deltaTime);
             if (collisionInfo != null)
@@ -175,9 +189,28 @@ namespace GA.GameProgramming
                 {
                     // Bounce the ball off the surface it collided with.
                     _direction = _direction.Bounce(collisionInfo.GetNormal());
-                    Velocity = _direction * _speed;
                 }
             }   
+        }
+
+        private void UpdateColor()
+        {
+            if (IsSteerable && SpeedMultiplier > 1.0f)
+            {
+                Modulate = new Color(.9f, .3f, .9f);
+            }
+            else if (IsSteerable)
+            {
+                Modulate = new Color(.3f, .6f, .9f);
+            }
+            else if (SpeedMultiplier > 1.0f)
+            {
+                Modulate = new Color(.9f, .3f, .3f);
+            }
+            else
+            {
+                Modulate = Colors.White;
+            }
         }
 	}
 }

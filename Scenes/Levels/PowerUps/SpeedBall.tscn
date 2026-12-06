@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://btp4j4of0lqmk"]
+
+[ext_resource type="Texture2D" uid="uid://dr413cuk01rrm" path="res://Art/32/PowerUp/Powerup-SpeedBall.png" id="1_7nrh5"]
+[ext_resource type="Script" uid="uid://fjg6olyt70ll" path="res://Code/Level/PowerUps/PowerUp.cs" id="1_i67tu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e6s6k"]
+size = Vector2(30, 30)
+
+[node name="SpeedBall" type="Area2D" unique_id=804490684]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_i67tu")
+PowerUpType = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2078207938]
+shape = SubResource("RectangleShape2D_e6s6k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1274338228]
+texture = ExtResource("1_7nrh5")

@@ -10,5 +10,6 @@ namespace GA.GameProgramming
 		ExpandPaddle,
 		ThroughBall,
 		SteerBall,
+		SpeedBall,
 	}
 }
