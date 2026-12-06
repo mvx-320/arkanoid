@@ -2,6 +2,12 @@
 #ArcadeGame #Bricks
 Study Project in **Introduction to Game Programming**
 In multiple Exercises we are programming Arkanoid.
+## Power Ups
+To the 3 PowerUp we implemented during the lesson (ExpandPaddle, ThroughBall & ExtraLive), I added 3 additional PowerUp during Exercise 10 (and drew all drop down Icon myself with LibreSprite).
+- **SpeedBall**: Increases the Velocity of the ball and colors it red.
+- **SteerBall**: A feature I invented where the paddle controls (`A` & `D`) steer the ball as well. This adds chaos and fun to game play. Also the PowerUp colors the ball blue (if SpeedBall is already active the ball is violet).
+- **Laser**: Another feature I invented out of the proposed weapon PowerUp. This laser destroyes als blocks immediately but it is only on for 200ms (I drew is also with LibreSprite).
+
 ## Input
 ### Actions & Default Bindings
 | Action | Keys | Discription |
